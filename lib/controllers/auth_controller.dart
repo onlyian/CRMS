@@ -24,16 +24,22 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<Response<dynamic>> _request(String path, {String method = 'GET'}) async {
+  Future<Response<dynamic>> _request(String path, {String method = 'GET', Map<String, dynamic>? data}) async {
     final token = _token;
     try {
-      return await _api.request<dynamic>(path, options: Options(method: method,
+      return await _api.request<dynamic>(path, data: data, options: Options(method: method,
         headers: {'Authorization': 'Bearer $token'}));
     } on DioException catch (error) {
       if (error.response?.statusCode == 401 && _token == token) _clear();
       rethrow;
     }
   }
+
+  Future<Map<String,dynamic>> registry() async =>
+      (await _request('registry')).data as Map<String,dynamic>;
+
+  Future<dynamic> save(String path, Map<String,dynamic> data) async =>
+      (await _request(path, method: 'POST', data: data)).data;
 
   Future<void> refreshProfile() async {
     final token = _token;

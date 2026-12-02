@@ -26,3 +26,13 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
 });
+
+Route::middleware(['auth:sanctum','can:access-register'])
+    ->controller(\App\Http\Controllers\RegistryController::class)->group(function () {
+        Route::get('registry', 'index');
+        Route::post('files', 'store')->middleware('can:manage-officers');
+        Route::post('files/{file}/requests', 'requestFile');
+        Route::post('requests/{id}/decision', 'decide')->middleware('can:manage-officers');
+        Route::post('files/{file}/handovers', 'start');
+        Route::post('handovers/{id}/resolve', 'resolve');
+    });
