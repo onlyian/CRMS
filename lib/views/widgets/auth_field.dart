@@ -28,8 +28,10 @@ class _AuthFieldState extends State<AuthField> {
       Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF39483F))),
       const SizedBox(height: 9),
       TextFormField(
-        controller: widget.controller, obscureText: widget.secret && hidden,
-        autocorrect: !widget.secret, enableSuggestions: !widget.secret,
+        controller: widget.controller,
+        obscureText: widget.secret && hidden,
+        autocorrect: !widget.secret,
+        enableSuggestions: !widget.secret,
         keyboardType: widget.email ? TextInputType.emailAddress : TextInputType.text,
         textInputAction: TextInputAction.next,
         decoration: InputDecoration(

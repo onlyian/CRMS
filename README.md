@@ -16,6 +16,7 @@ lifecycle.
 With an Android emulator or device connected, run from the project root:
 
 ```sh
+php artisan serve --host=127.0.0.1 --port=8000
 flutter pub get
 flutter run
 ```

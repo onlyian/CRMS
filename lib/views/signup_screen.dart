@@ -47,7 +47,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   Widget build(BuildContext context) => AuthLayout(
     formKey: form,
     title: 'Create your account',
-    description: 'Get started with your court records workspace.',
+    description: 'Get started with your court records account.',
     fields: [
       AuthField('Full name', Icons.person_outline, controller: name),
       AuthField('Email address', Icons.alternate_email, controller: email, email: true, validator: validateEmail),

@@ -43,7 +43,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) => AuthLayout(
     formKey: form,
     title: 'Welcome back',
-    description: 'Sign in to your records management workspace.',
+    description: 'Sign in to your records management account.',
     fields: [
       AuthField('Email address', Icons.alternate_email, controller: email, email: true, validator: validateEmail),
       AuthField('Password', Icons.lock_outline, controller: password, secret: true,
@@ -56,7 +56,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     buttonLabel: 'Sign in',
     buttonIcon: Icons.login,
     onSubmit: busy ? null : submit,
-    prompt: 'New to the workspace?',
+    prompt: 'New to the system?',
     linkLabel: 'Create an account',
     onSwitch: busy ? null : () => context.go('/signup'),
   );

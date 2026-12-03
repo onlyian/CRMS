@@ -34,7 +34,7 @@ class BrandPanel extends StatelessWidget {
             _Feature(Icons.route_outlined, 'Movement history'),
           ]),
           const SizedBox(height: 64),
-          const Text('RMS  /  RECORDS MANAGEMENT SYSTEM', textAlign: TextAlign.center,
+          const Text('CRMS  /  COURT RECORDS MANAGEMENT SYSTEM', textAlign: TextAlign.center,
             style: TextStyle(color: _gold, fontSize: 10, letterSpacing: 2)),
         ],
       ]),
