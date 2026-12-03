@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../models/staff_user.dart';
@@ -40,7 +41,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path:'/pending',builder:(_,__)=>const PendingScreen()),
       ShellRoute(builder:(_,state,child)=>WorkspaceShell(child,state.uri.path),routes:[
         GoRoute(path:'/home',builder:(_,__)=>const DashboardScreen()),
-        GoRoute(path:'/files',builder:(_,__)=>const FileRegisterScreen()),
+        GoRoute(path:'/files',builder:(_,s)=>FileRegisterScreen(key:ValueKey(s.uri.toString()),initialQuery:s.uri.queryParameters['q']??'', initialFilter:s.uri.queryParameters['filter']??'All')),
         GoRoute(path:'/requests',builder:(_,__)=>const RequestsScreen()),
         GoRoute(path:'/handovers',builder:(_,__)=>const HandoversScreen()),
         GoRoute(path:'/lookup',builder:(_,__)=>const LookupScreen()),

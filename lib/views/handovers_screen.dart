@@ -13,7 +13,7 @@ class HandoversScreen extends ConsumerWidget {
     final u=ref.read(authProvider).user!;
     final moves=data.moves.where((m)=>m['status']=='Pending'&&(u.role==StaffRole.manager||m['sender']==u.id||m['recipient']==u.id));
     return [if(moves.isEmpty)const Panel(Text('No handovers awaiting action.')),
-      for(final m in moves)Panel(ListTile(title:Text("${reference(data.file(m['file_id'])!)} · ${m['kind']}"),
+      for(final m in moves)Panel(ListTile(title:Text(reference(data.file(m['file_id'])!)),
         subtitle:Text("${data.person(m['sender'])} → ${data.person(m['recipient'])}\n${m['destination']}"),
-        trailing:const Icon(Icons.chevron_right),onTap:()=>context.go("/files/${m['file_id']}")))];});
+        trailing:StatusPill(m['kind']),onTap:()=>context.go("/files/${m['file_id']}")))];});
 }

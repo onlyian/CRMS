@@ -27,20 +27,36 @@ class FileDetailScreen extends ConsumerWidget {
     return [Align(alignment: Alignment.centerLeft, child: TextButton.icon(
       icon: const Icon(Icons.arrow_back), label: const Text('File register'), onPressed: () => context.go('/files'))),
       Panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Text(reference(f),style:Theme.of(context).textTheme.headlineMedium),
-      Text("${f['station']} · ${f['court']} · ${f['division']} · ${f['category']}"),
-      const Divider(height:28),Text("Confirmed location: ${f['location']}"),
-      Text("Custodian: ${data.person(f['holder'])}"),Text("Home shelf: ${f['shelf']}"),
-      if(f['due']!=null)Text("Expected return: ${f['due']}"),
-      if(p!=null)Text("Pending ${p['kind']} to ${data.person(p['recipient'])} at ${p['destination']}"),
+      StatusPill(data.status(f)),const SizedBox(height:12),
+      Text(reference(f),style:Theme.of(context).textTheme.headlineSmall),
+      Text("${f['court']} · ${f['division']} · ${f['category']}",style:const TextStyle(color:muted)),
+      const Divider(height:28),
+      Wrap(spacing:32,runSpacing:16,children:[
+        Fact('Location',f['location']),Fact('Custodian',data.person(f['holder'])),
+        Fact('Home shelf',f['shelf']),if(f['due']!=null)Fact('Due',f['due']),
+      ]),
+      if(p!=null)...[const Divider(height:28), Wrap(spacing:12,runSpacing:6,children:[
+        StatusPill(p['kind']),Fact('Recipient',data.person(p['recipient'])),Fact('Destination',p['destination']),
+      ])],
       const SizedBox(height:16),Wrap(spacing:8,runSpacing:8,children:[
-        for(final a in actions) FilledButton(onPressed:()=>context.go('/files/$id/action/$a${p==null?'':'?handover=${p['id']}'}'),child:Text(a)),
+        for(final a in actions) FilledButton(onPressed:(){
+          final route=Uri(path:'/files/$id/action/$a',queryParameters:p==null?null:{'handover':p['id'].toString()});
+          context.go(route.toString());
+        },child:Text(a)),
         if(manager)OutlinedButton(onPressed:()=>context.go('/files/$id/label'),child:const Text('Shelf label')),
       ])])),
       const ListTile(title:Text('Movement history')),
       Panel(Column(children:[
-        for(final m in data.moves.where((m)=>m['file_id']==id))ListTile(
-          title:Text("${m['kind']} · ${m['status']}"),subtitle:Text("${data.person(m['sender'])} → ${data.person(m['recipient'])}\n${m['destination']} · ${m['reason']}\nStarted ${m['created_at']}${m['status']=='Pending'?'':'\n${m['updated_at']} · ${m['resolution']}'}")),
+        for(final m in data.moves.where((m)=>m['file_id']==id))
+          ExpansionTile(tilePadding:EdgeInsets.zero,title:Wrap(spacing:8,runSpacing:4,children:[
+            Text(m['kind']),StatusPill(m['status'])]),
+            subtitle:Text("${data.person(m['sender'])} → ${data.person(m['recipient'])}"),
+            children:[Align(alignment:Alignment.centerLeft,child:Padding(padding:const EdgeInsets.only(bottom:16),
+              child:Wrap(spacing:22,runSpacing:12,children:[
+                Fact('Destination',m['destination']),Fact('Purpose',m['reason']),
+                Fact('Started',m['created_at']),if(m['resolution']!=null)Fact('Outcome',m['resolution']),
+                if(m['status']!='Pending')Fact('Resolved',m['updated_at']),
+              ])))]),
         ListTile(title:const Text('File registered'),subtitle:Text("${data.person(f['registered_by'])} · ${f['created_at']}")),
       ])),
     ];

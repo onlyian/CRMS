@@ -38,14 +38,15 @@ class _ActionState extends ConsumerState<CustodyActionScreen>{
         if(action!='Confirm')('reason','Purpose or reason'),
       ];
       return [Panel(Form(key:form,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text("${reference(f)} · Last confirmed at ${f['location']}"),
+        Fact(f['location'],reference(f)),
         if(action=='Confirm')const Text('Confirm only after receiving the physical folder.'),
-        if(move)DropdownButtonFormField<int>(isExpanded:true,decoration:const InputDecoration(labelText:'Intended recipient'),
+        const SizedBox(height:14),
+        if(move)DropdownButtonFormField<int>(isExpanded:true,decoration:formStyle('Intended recipient'),
           items:[for(final u in choices) DropdownMenuItem(value:u['id'] as int,child:Text(u['name']))],
           validator:(v)=>v==null?'Select an eligible recipient':null,onChanged:(v)=>recipient=v),
-        for(final (key,label) in fields)TextFormField(decoration:InputDecoration(labelText:label),
+        for(final (key,label) in fields)Padding(padding:const EdgeInsets.only(top:16),child:TextFormField(decoration:formStyle(label),
           validator:(s)=>key!='due'&&(s??'').trim().isEmpty?'Required':null,
-          onSaved:(s){if((s??'').trim().isNotEmpty)values[key]=s!.trim();else values.remove(key);}),
+          onSaved:(s){if((s??'').trim().isNotEmpty)values[key]=s!.trim();else values.remove(key);})),
         const SizedBox(height:16),Wrap(spacing:8,children:[SaveButton(action,()async{
           if(!form.currentState!.validate())return;
           form.currentState!.save();

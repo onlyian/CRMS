@@ -23,24 +23,27 @@ class WorkspaceShell extends ConsumerWidget {
       if (user.role == StaffRole.manager) ...[
         ('/reports','Reports',Icons.assessment_outlined),('/staff','Staff access',Icons.badge_outlined)],
     ];
-    final menu = Material(color: pine,child: SafeArea(child: ListView(
+    final menu = Material(color: Colors.white,child: SafeArea(child: ListView(
       padding: const EdgeInsets.symmetric(horizontal:14,vertical:28),children:[
-        const Icon(Icons.account_balance_outlined,color:brass,size:38),
+        const Icon(Icons.account_balance_outlined,color:pine,size:38),
         const SizedBox(height:12),
-        const Center(child:Text('Court Register',style:TextStyle(fontFamily:'Register Serif',color:Colors.white,fontSize:26))),
+        const Center(child:Text('Court Register',style:TextStyle(fontFamily:'Register Serif',color:pine,fontSize:26))),
         const SizedBox(height:30),
         for(final (route,label,icon) in links) ListTile(
           selected:path == route || path.startsWith('$route/'),
-          selectedColor:brass,selectedTileColor:Colors.white12,textColor:Colors.white,iconColor:Colors.white70,
+          selectedColor:Colors.white,selectedTileColor:pine,textColor:pine,iconColor:muted,
           shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12)),leading:Icon(icon),title:Text(label),
           onTap:(){if (!wide) Navigator.pop(context); context.go(route);}),
-        const Divider(color:Colors.white24),
-        Padding(padding:const EdgeInsets.all(12), child:Text('${user.name}\n${user.role.label}',style:const TextStyle(color:Colors.white70))),
+        const Divider(color:line),
+        Padding(padding:const EdgeInsets.all(12), child:Text('${user.name}\n${user.role.label}',style:const TextStyle(color:muted))),
         SaveButton('Sign out', auth.logout),
       ])));
     return Scaffold(backgroundColor:sheet, drawer:wide?null:Drawer(child:menu),
-      appBar:AppBar(title:const Text('Nyamira Law Courts'),actions:[
-        IconButton(tooltip:'Find a file',icon:const Icon(Icons.search),onPressed:()=>context.go('/files')),
+      appBar:AppBar(backgroundColor:Colors.white,surfaceTintColor:Colors.white,
+        title: wide ? const Text('Nyamira Law Courts') : const Text('Court Register',style:TextStyle(fontSize:16)),actions:[
+        if(path!='/files' && path!='/files/new') SizedBox(width:wide?280:134,child:TextField(
+          textInputAction:TextInputAction.search,decoration:searchStyle('Find a file'),
+          onSubmitted:(value)=>context.go(Uri(path:'/files',queryParameters:{'q':value.trim()}).toString()))),
         IconButton(tooltip:'Refresh workspace',icon:const Icon(Icons.refresh),onPressed:()=>ref.invalidate(registryProvider)),
       ]),
       body:Row(children:[if(wide) SizedBox(width:226,child:menu),Expanded(child: TweenAnimationBuilder<double>(
